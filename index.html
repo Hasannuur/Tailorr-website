@@ -21,7 +21,7 @@
             <nav class="desktop-nav">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
-                <a href="signup.html" class="nav-link">sign up</a>
+                <a href="signup.html" class="nav-link" id="signupLink">sign up</a>
             </nav>
 
             <!-- Header Right Section -->
@@ -35,9 +35,17 @@
                 </button>
 
                 <!-- Auth Area -->
-                <div class="auth-area" id="authArea">
-                    <a href="signup.html" class="auth-btn">Get Started</a>
-                </div>
+               <div class="auth-area" id="authArea">
+  <div class="user-dropdown" id="userDropdown" style="display:none;">
+    <span id="userName" class="user-name">👋 Hi</span>
+    <div class="dropdown-menu" id="dropdownMenu">
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <a href="signup.html" class="auth-btn" id="getStartedBtn">Get Started</a>
+</div>
+
             </div>
 
             <!-- Mobile Menu Button -->
@@ -89,7 +97,6 @@
                             <div class="hero-content">
                                 <h1 class="hero-title">Premium Tailored Suits</h1>
                                 <p class="hero-description">Crafted with precision for modern elegance.</p>
-                                <a href="shop.html" class="hero-btn">Shop Now</a>
                             </div>
                         </div>
                     </div>
@@ -170,7 +177,6 @@
                         </div>
                         <h3 class="feature-title">Expert Craftsmanship</h3>
                         <p class="feature-description">Our experienced tailors deliver exceptional quality with attention to every detail.</p>
-                        <a href="shop.html" class="feature-btn">Order Now</a>
                     </div>
                 </div>
 
@@ -184,7 +190,6 @@
                         </div>
                         <h3 class="feature-title">Perfect Fit Guarantee</h3>
                         <p class="feature-description">Every garment is measured, fitted, and finished for a flawless fit.</p>
-                        <a href="shop.html" class="feature-btn">Explore Now</a>
                     </div>
                     <div class="feature-image">
                         <img src="images/bg-5.png" alt="Perfect Fit Guarantee">
@@ -236,19 +241,6 @@
                     </div>
                 </div>
 
-                <!-- Navigation Controls -->
-                <div class="testimonials-controls">
-                    <button class="control-btn prev-testimonial">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M15 18l-6-6 6-6"/>
-                        </svg>
-                    </button>
-                    <button class="control-btn next-testimonial">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 18l6-6-6-6"/>
-                        </svg>
-                    </button>
-                </div>
             </div>
         </section>
     </main>

@@ -1,13 +1,14 @@
 // ================= ELEMENTS =================
-const form = document.getElementById("signupForm");
+ form = document.getElementById("signupForm");
 const fullname = document.getElementById("fullname");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirm-password");
 
+
 const inputs = [fullname, email, password, confirmPassword];
 
-// ================= REAL-TIME EMPTY CHECK =================
+// ================= REALconst-TIME EMPTY CHECK =================
 inputs.forEach(input => {
     input.addEventListener("blur", () => {
         checkEmpty(input);
@@ -33,13 +34,17 @@ form.addEventListener("submit", function (e) {
     });
 
     if (isValid) {
-        alert("🎉 Account Created Successfully!");
-        form.reset();
+        const user = {
+          name: fullname.value.trim(),
+          email: email.value.trim()
+        };
 
-        document.querySelectorAll(".success").forEach(i => {
-            i.classList.remove("success");
-        });
+        localStorage.setItem("user", JSON.stringify(user));
+
+       alert("🎉 Account Created Successfully!");
+       window.location.href = "index.html";
     }
+
 });
 
 // ================= VALIDATION LOGIC =================

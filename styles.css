@@ -1265,5 +1265,37 @@ a:hover {
         font-size: 14px;
     }
 }
+.user-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 130%;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  display: none;
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-menu button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.user-dropdown.show .dropdown-menu {
+  display: block;
+}
+
 
 

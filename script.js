@@ -1,7 +1,6 @@
-document.body.classList.add("dark-mode");
-
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("dark-mode");
   const toggleBtn = document.getElementById("themeToggle");
   const body = document.body;
 
@@ -73,3 +72,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const getStartedBtn = document.getElementById("getStartedBtn");
+  const signupLink = document.getElementById("signupLink");
+
+  const userDropdown = document.getElementById("userDropdown");
+  const userName = document.getElementById("userName");
+  const dropdownMenu = document.getElementById("dropdownMenu");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (user) {
+    userDropdown.style.display = "inline-block";
+    userName.textContent = `👋 Hi, ${user.name}`;
+
+    if (getStartedBtn) getStartedBtn.style.display = "none";
+    if (signupLink) signupLink.style.display = "none";
+  }
+
+  // Toggle dropdown on name click
+  userName.addEventListener("click", () => {
+    userDropdown.classList.toggle("show");
+  });
+
+  // Logout
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("user");
+    window.location.href = "signup.html";
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!userDropdown.contains(e.target)) {
+      userDropdown.classList.remove("show");
+    }
+  });
+});
+
